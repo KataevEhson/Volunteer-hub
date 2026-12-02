@@ -1,0 +1,14 @@
+{% extends 'crud/base.html' %}
+{% block title %}Создать фонд{% endblock %}
+
+{% block content %}
+    <div class="hero"><h1>Создать фонд</h1></div>
+    <form class="panel" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button class="button primary" type="submit">Сохранить</button>
+            <a class="button secondary" href="{% url 'fund_list' %}">К фондам</a>
+        </div>
+    </form>
+{% endblock %}

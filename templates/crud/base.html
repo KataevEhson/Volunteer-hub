@@ -1,0 +1,48 @@
+{% load static i18n %}
+{% language 'ru' %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Волонтёрство{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/volunteer.css' %}?v=obsidian-7">
+    <script src="{% static 'js/pointer-light.js' %}" defer></script>
+</head>
+<body>
+    <div class="ambient-light" aria-hidden="true"></div>
+    <div class="layout{% if user.is_authenticated %} dashboard{% endif %}">
+        <header class="site-header">
+            <a class="brand" href="{% url 'profile' %}">
+                <span class="brand-mark" aria-hidden="true">В</span>
+                Волонтёрство
+            </a>
+            {% if user.is_authenticated %}
+                {% with route=request.resolver_match.url_name %}
+                <nav class="main-nav" aria-label="Главное меню">
+                    <a href="{% url 'profile' %}"{% if route == 'profile' or request.path == '/' %} aria-current="page"{% endif %}>Профиль</a>
+                    <a href="{% url 'event_list' %}"{% if route == 'event_list' %} aria-current="page"{% endif %}>События</a>
+                    <a href="{% url 'skill_list' %}"{% if route == 'skill_list' %} aria-current="page"{% endif %}>Навыки</a>
+                    <a href="{% url 'application_list' %}"{% if route == 'application_list' %} aria-current="page"{% endif %}>Заявки</a>
+                    <a href="{% url 'fund_list' %}"{% if route == 'fund_list' %} aria-current="page"{% endif %}>Фонды</a>
+                </nav>
+                {% endwith %}
+            {% else %}
+                <nav class="main-nav" aria-label="Главное меню">
+                    <a href="{% url 'login' %}"{% if request.resolver_match.url_name == 'login' %} aria-current="page"{% endif %}>Войти</a>
+                    <a href="{% url 'register' %}"{% if request.resolver_match.url_name == 'register' %} aria-current="page"{% endif %}>Регистрация</a>
+                </nav>
+            {% endif %}
+        </header>
+        <main class="page">
+            {% block content %}{% endblock %}
+            {% with route=request.resolver_match.url_name %}
+                {% if route == 'profile' or route == 'login' or route == 'register' or request.path == '/' %}
+                    {% include 'crud/community.html' %}
+                {% endif %}
+            {% endwith %}
+        </main>
+    </div>
+</body>
+</html>
+{% endlanguage %}

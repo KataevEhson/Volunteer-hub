@@ -1,0 +1,25 @@
+{% extends 'crud/base.html' %}
+
+{% block title %}Навыки{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <div class="hero-copy">
+            <h1>Навыки</h1>
+            <p>Навыки, которые организаторы указывают при создании событий.</p>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <h2>Все записи</h2><span>{{ skills|length }}</span>
+    </div>
+    <ul class="records">
+        {% for item in skills %}
+            <li class="record">
+                <div class="record-name">{% include 'crud/item.html' %}</div>
+            </li>
+        {% empty %}
+            <li class="empty">Здесь появятся добавленные навыки.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

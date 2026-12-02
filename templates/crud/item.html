@@ -1,0 +1,7 @@
+{% if item.event_id %}
+    {{ item.volunteer.username }} <span class="detail">{{ item.event }}</span>
+{% elif item.category_id %}
+    {{ item }} <span class="detail">{{ item.starts_at }} · Мест: {{ item.capacity }}</span>
+{% else %}
+    {{ item.title }}
+{% endif %}

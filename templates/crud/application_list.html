@@ -1,0 +1,40 @@
+{% extends 'crud/base.html' %}
+
+{% block title %}Заявки{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <div class="hero-copy">
+            <h1>Заявки</h1>
+            <p>Просматривайте, кто подал заявку и на какое событие.</p>
+        </div>
+        <a class="button primary" href="{% url 'application_create' %}">＋ Добавить заявку</a>
+    </div>
+
+    <div class="section-title">
+        <h2>Все записи</h2><span>{{ applications|length }}</span>
+    </div>
+    <ul class="records">
+        {% for item in applications %}
+            <li class="record">
+                <div class="record-name">{% include 'crud/item.html' %}<span class="detail">{% if item.status %}Принята{% else %}Не принята{% endif %}</span></div>
+                <div class="actions">
+                    {% if admin_user and not item.status %}
+                        <form method="post" action="{% url 'application_accept' item.pk %}">
+                            {% csrf_token %}
+                            <button class="button primary" type="submit">Принять</button>
+                        </form>
+                    {% endif %}
+                    {% if request.user.id == item.volunteer_id %}
+                        {% if not item.status %}
+                            <a class="button secondary" href="{% url 'application_update' item.pk %}">Изменить</a>
+                        {% endif %}
+                        <a class="button danger" href="{% url 'application_delete' item.pk %}">Удалить</a>
+                    {% endif %}
+                </div>
+            </li>
+        {% empty %}
+            <li class="empty">Здесь появятся добавленные заявки.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

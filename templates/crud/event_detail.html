@@ -1,0 +1,46 @@
+{% extends 'crud/base.html' %}
+
+{% block title %}{{ event }}{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <div class="hero-copy">
+            <h1>{{ event }}</h1>
+            <p>{{ event.category.name }} · {{ event.starts_at }} · Мест: {{ event.capacity }}</p>
+        </div>
+        <a class="button secondary" href="{% url 'event_list' %}">К списку событий</a>
+    </div>
+
+    {% regroup applications|dictsort:"volunteer_id" by volunteer as participants %}
+    <div class="section-title">
+        <h2>Участники</h2><span>{{ participants|length }}</span>
+    </div>
+    <ul class="records">
+        {% for group in participants %}
+            {% with participant=group.grouper %}
+                <li class="record">
+                    <div class="participant">
+                        {% if participant.photo %}
+                            <img class="participant-photo" src="{{ participant.photo.url }}" alt="" width="52" height="52" loading="lazy">
+                        {% else %}
+                            <span class="participant-photo participant-initial" aria-hidden="true">{{ participant.username|slice:':1'|upper }}</span>
+                        {% endif %}
+                        <strong>{{ participant.username }}</strong>
+                    </div>
+                    {% if request.user.id == event.organizer_id or request.user.id == participant.id %}
+                        <div class="actions">
+                            {% if participant.phone %}
+                                <a class="button secondary" href="tel:{{ participant.phone|cut:' '|urlencode:'+' }}">Позвонить: {{ participant.phone }}</a>
+                            {% endif %}
+                            {% if participant.email %}
+                                <a class="button secondary" href="mailto:{{ participant.email|urlencode:'@' }}">Написать: {{ participant.email }}</a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </li>
+            {% endwith %}
+        {% empty %}
+            <li class="empty">Пока никто не принят на это событие.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

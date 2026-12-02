@@ -1,0 +1,20 @@
+<section class="community" aria-labelledby="community-title">
+    <h2 id="community-title">Волонтёрское сообщество</h2>
+    <input class="community-pause" id="community-pause" type="checkbox">
+    <label class="button secondary community-control" for="community-pause">
+        <span class="pause-label">Пауза</span>
+        <span class="resume-label">Продолжить</span>
+    </label>
+
+    <div class="community-window" aria-hidden="true">
+        <div class="community-track">
+            {% for group in '12' %}
+                <div class="community-group">
+                    {% for portrait in '123456' %}
+                        <div class="community-portrait"></div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

@@ -1,0 +1,22 @@
+{% extends 'crud/base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<section class="auth">
+    <div class="hero auth-cover">
+        <div class="hero-copy">
+            <h1>Вход</h1>
+            <p>Войдите, чтобы создавать события и подавать заявки на участие.</p>
+        </div>
+        <div class="orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+    <form class="panel auth-panel" method="post">
+        <h2>Вход в аккаунт</h2>
+        {% csrf_token %}
+        {% include 'crud/form_fields.html' %}
+        <div class="actions">
+            <button class="button primary" type="submit">Войти</button>
+            <a class="button secondary" href="{% url 'register' %}">Регистрация</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

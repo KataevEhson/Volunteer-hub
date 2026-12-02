@@ -1,0 +1,15 @@
+{% extends 'crud/base.html' %}
+
+{% block title %}Подтверждение удаления{% endblock %}
+
+{% block content %}
+    <div class="hero"><h1>Подтвердить удаление</h1></div>
+    <form class="panel" method="post">
+        {% csrf_token %}
+        <p>{% include 'crud/item.html' %}</p>
+        <div class="actions">
+            <button class="button danger-solid" type="submit">Удалить</button>
+            <a class="button secondary" href="{% url 'application_list' %}">Отмена</a>
+        </div>
+    </form>
+{% endblock %}

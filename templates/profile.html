@@ -1,0 +1,56 @@
+{% extends 'crud/base.html' %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+<section class="profile">
+    <div class="hero">
+        <div class="hero-copy">
+            <h1>Профиль</h1>
+            <p>{{ user.username }} · выберите раздел для работы с волонтёрскими событиями.</p>
+        </div>
+        {% if user.photo %}
+            <img class="avatar" src="{{ user.photo.url }}" alt="Фото профиля">
+        {% endif %}
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="button secondary" type="submit">Выйти</button>
+        </form>
+    </div>
+    <div class="section-title"><h2>Разделы проекта</h2></div>
+    <nav class="profile-links" aria-label="Разделы">
+        <a class="section-card" href="{% url 'event_list' %}">
+            <span class="card-arrow" aria-hidden="true">↗</span>
+            <strong>События</strong>
+            <span>Время начала, места и навыки для участия.</span>
+        </a>
+        <a class="section-card" href="{% url 'skill_list' %}">
+            <span class="card-arrow" aria-hidden="true">↗</span>
+            <strong>Навыки</strong>
+            <span>Список навыков, которые можно указать в событии.</span>
+        </a>
+        <a class="section-card" href="{% url 'application_list' %}">
+            <span class="card-arrow" aria-hidden="true">↗</span>
+            <strong>Заявки</strong>
+            <span>Заявки волонтёров на участие в событиях.</span>
+        </a>
+        <a class="section-card" href="{% url 'fund_list' %}">
+            <span class="card-arrow" aria-hidden="true">↗</span>
+            <strong>Фонды и пожертвования</strong>
+            <span>Выберите фонд, чтобы пожертвовать тестовые деньги или вещи.</span>
+        </a>
+        {% url 'change_password' as change_password_url %}
+        {% if change_password_url %}
+            <a class="section-card" href="{{ change_password_url }}">
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <strong>Сменить пароль</strong>
+                <span>Обновите пароль для входа в аккаунт.</span>
+            </a>
+        {% else %}
+            <div class="section-card" aria-disabled="true">
+                <span class="card-arrow" aria-hidden="true">—</span>
+                <strong>Сменить пароль</strong>
+                <span>Пока недоступно.</span>
+            </div>
+        {% endif %}
+    </nav>
+</section>
+{% endblock %}

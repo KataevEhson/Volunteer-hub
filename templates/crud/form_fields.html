@@ -1,0 +1,59 @@
+{{ form.non_field_errors }}
+{% for field in form.hidden_fields %}{{ field }}{% endfor %}
+{% for field in form.visible_fields %}
+    {{ field.errors }}
+    <p>
+        <label for="{{ field.id_for_label }}">
+            {% if field.name == 'username' %}Логин
+            {% elif field.name == 'email' %}Электронная почта
+            {% elif field.name == 'phone' %}Телефон
+            {% elif field.name == 'photo' %}Фото профиля
+            {% elif field.name == 'password' %}Пароль
+            {% elif field.name == 'title' %}Название события
+            {% elif field.name == 'starts_at' %}Дата и время начала
+            {% elif field.name == 'capacity' %}Количество мест
+            {% elif field.name == 'category' %}Категория
+            {% elif field.name == 'skills' %}Навыки
+            {% elif field.name == 'event' %}Событие
+            {% else %}{{ field.label }}
+            {% endif %}
+        </label>
+
+        {% if field.name == 'username' %}
+            <input id="{{ field.id_for_label }}" name="{{ field.html_name }}" type="text" value="{{ field.value|default_if_none:'' }}" placeholder="Например, volunteer01" autocomplete="username" autocapitalize="none" maxlength="150" required>
+        {% elif field.name == 'email' %}
+            <input id="{{ field.id_for_label }}" name="{{ field.html_name }}" type="email" value="{{ field.value|default_if_none:'' }}" placeholder="Например, volunteer@example.com" autocomplete="email" required>
+        {% elif field.name == 'phone' %}
+            <input id="{{ field.id_for_label }}" name="{{ field.html_name }}" type="tel" value="{{ field.value|default_if_none:'' }}" placeholder="Например, +992 900 00 00 00" autocomplete="tel" required>
+        {% elif field.name == 'password' %}
+            <input id="{{ field.id_for_label }}" name="{{ field.html_name }}" type="password" placeholder="Введите пароль" autocomplete="{% if request.resolver_match.url_name == 'register' %}new-password{% else %}current-password{% endif %}" required>
+        {% elif field.name == 'title' %}
+            <input id="{{ field.id_for_label }}" name="{{ field.html_name }}" type="text" value="{{ field.value|default_if_none:'' }}" placeholder="Например, Уборка парка" maxlength="120" required>
+        {% elif field.name == 'starts_at' %}
+            <input id="{{ field.id_for_label }}" name="{{ field.html_name }}" type="text" value="{{ field.value|default_if_none:'' }}" placeholder="Например, 15.12.2026 в 10:00" required>
+        {% elif field.name == 'capacity' %}
+            <input id="{{ field.id_for_label }}" name="{{ field.html_name }}" type="number" value="{{ field.value|default_if_none:'' }}" placeholder="Например, 25" required>
+        {% elif field.name == 'category' or field.name == 'skills' or field.name == 'event' %}
+            <select id="{{ field.id_for_label }}" name="{{ field.html_name }}"{% if field.name == 'skills' %} multiple{% endif %}{% if field.field.required %} required{% endif %}>
+                {% for option in field %}
+                    <option value="{{ option.data.value|stringformat:'s' }}"{% if option.data.selected %} selected{% endif %}>
+                        {% if option.data.value == '' %}
+                            {% if field.name == 'category' %}Выберите категорию{% else %}Выберите событие{% endif %}
+                        {% elif field.name == 'category' %}{{ option.data.value.instance.name }}
+                        {% elif field.name == 'skills' %}{{ option.data.value.instance.title }}
+                        {% else %}{{ option.data.value.instance }} · {{ option.data.value.instance.starts_at }}
+                        {% endif %}
+                    </option>
+                {% endfor %}
+            </select>
+        {% else %}
+            {{ field }}
+        {% endif %}
+
+        {% if field.name == 'username' and request.resolver_match.url_name == 'register' %}
+            <span class="helptext">До 150 символов. Можно использовать буквы, цифры и знаки @ . + − _.</span>
+        {% elif field.name == 'skills' %}
+            <span class="helptext">Чтобы выбрать несколько навыков, удерживайте Ctrl или ⌘.</span>
+        {% endif %}
+    </p>
+{% endfor %}
