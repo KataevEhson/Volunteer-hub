@@ -20,6 +20,7 @@ class Skill(models.Model):
 
 class Event(models.Model):
    title = models.CharField(max_length=120)
+   photo = models.ImageField(upload_to='events/', blank=True)
    starts_at = models.CharField() 
    capacity = models.IntegerField()
    category = models.ForeignKey(Category, on_delete=models.CASCADE)
@@ -60,6 +61,8 @@ class Fund(models.Model):
         return self.name
 
 
+
+
 class MoneyDonation(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     fund = models.ForeignKey(Fund, on_delete=models.CASCADE)
@@ -71,6 +74,3 @@ class ItemDonation(models.Model):
     fund = models.ForeignKey(Fund, on_delete=models.CASCADE)
     title = models.CharField()
     quantity = models.PositiveIntegerField(default=1)
-
-
-

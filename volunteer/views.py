@@ -3,46 +3,63 @@ from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.contrib.auth.models import Group
 from django.contrib.auth.decorators import login_required, permission_required, user_passes_test
 from django.core.mail import send_mail
-from django.db.models import Sum
 from django.shortcuts import render, redirect
 from .forms import *
 from .models import *
 
 
-def skill_list(request):
+def skills(request):
     skills = Skill.objects.all()
     return render(request, 'crud/skill_list.html', {'skills': skills})
 
 
-def event_list(request):
+def events(request):
     events = Event.objects.select_related('category')
     return render(request, 'crud/event_list.html', {'events': events})
 
 
-def event_detail(request, pk):
+def event(request, pk):
     events = Event.objects.filter(id=pk)
     if not events:
-        return redirect('event_list')
+        return redirect('events')
 
     event = events.get()
     applications = Application.objects.filter(event=event, status=True).select_related('volunteer')
 
-    return render(request, 'crud/event_detail.html', {'event': event,'applications': applications,})
+    return render(request, 'crud/event_detail.html', {'event': event, 'applications': applications})
 
 
 @login_required
 @permission_required('volunteer.add_event', raise_exception=True)
-def event_create(request):
+def add_event(request):
     form = EventForm()
     if request.method == 'POST':
-        form = EventForm(request.POST)
+        form = EventForm(request.POST, request.FILES)
 
     if form.is_valid():
         event = form.save(commit=False)
         event.organizer = request.user
         event.save()
         form.save_m2m()
-        return redirect('event_list')
+        return redirect('events')
+
+    return render(request, 'crud/event_form.html', {'form': form})
+
+
+@login_required
+def edit_event(request, pk):
+    events = Event.objects.filter(id=pk, organizer=request.user)
+    if not events:
+        return redirect('events')
+
+    event = events.get()
+    form = EventForm(instance=event)
+    if request.method == 'POST':
+        form = EventForm(request.POST, request.FILES, instance=event)
+
+    if form.is_valid():
+        form.save()
+        return redirect('events')
 
     return render(request, 'crud/event_form.html', {'form': form})
 
@@ -51,62 +68,40 @@ def event_create(request):
 
 
 @login_required
-def event_update(request, pk):
-    for event in Event.objects.filter(id=pk, organizer=request.user):
-        form = EventForm(instance=event)
-        if request.method == 'POST':
-            form = EventForm(request.POST, instance=event)
-
-        if form.is_valid():
-            form.save()
-            return redirect('event_list')
-
-        return render(request, 'crud/event_form.html', {'form': form})
-
-    return redirect('event_list')
-
-@login_required
-def event_delete(request, pk):
+def delete_event(request, pk):
     events = Event.objects.filter(id=pk, organizer=request.user)
     if request.method == 'POST':
         events.delete()
-        return redirect('event_list')
+        return redirect('events')
 
     for event in events:
         return render(request, 'crud/event_delete.html', {'item': event})
 
-    return redirect('event_list')
+    return redirect('events')
 
 def admin_group(user):
-    return bool(user.groups.filter(name='Admins'))
+    return user.groups.filter(name='Admins')
 
 
-def application_list(request):
+def applications(request):
     applications = Application.objects.select_related('volunteer', 'event__category')
-    admin_user = admin_group(request.user)
-    return render(request, 'crud/application_list.html', {'applications': applications,'admin_user': admin_user,})
+    return render(request, 'crud/application_list.html', {'applications': applications})
 
 
 @login_required
-@user_passes_test(admin_group, login_url='application_list', redirect_field_name=None)
-def application_accept(request, pk):
-    if request.method != 'POST':
-        return redirect('application_list')
-
+@user_passes_test(admin_group, login_url='applications', redirect_field_name=None)
+def accept_application(request, pk):
     applications = Application.objects.filter(id=pk, status=False)
     if applications:
         application = applications.get()
         application.status = True
         application.save(update_fields=['status'])
 
-    return redirect('application_list')
-
-
-
+    return redirect('applications')
 
 
 @login_required
-def application_create(request):
+def add_application(request):
     form = ApplicationForm()
     if request.method == 'POST':
         form = ApplicationForm(request.POST)
@@ -116,35 +111,36 @@ def application_create(request):
         application.volunteer = request.user
         application.status = False
         application.save()
-        return redirect('application_list')
+        return redirect('applications')
 
     return render(request, 'crud/application_form.html', {'form': form})
 
 
 @login_required
-def application_update(request, pk):
-    for application in Application.objects.filter(id=pk, volunteer=request.user, status=False):
-        form = ApplicationForm(instance=application)
-        if request.method == 'POST':
-            form = ApplicationForm(request.POST, instance=application)
+def edit_application(request, pk):
+    applications = Application.objects.filter(id=pk, volunteer=request.user, status=False)
+    if not applications:
+        return redirect('applications')
 
-        if form.is_valid():
-            form.save()
-            return redirect('application_list')
+    application = applications.get()
+    form = ApplicationForm(instance=application)
+    if request.method == 'POST':
+        form = ApplicationForm(request.POST, instance=application)
 
-        return render(request, 'crud/application_form.html', {'form': form})
+    if form.is_valid():
+        form.save()
+        return redirect('applications')
 
-    return redirect('application_list')
+    return render(request, 'crud/application_form.html', {'form': form})
+
 
 @login_required
-def application_delete(request, pk):
+def delete_application(request, pk):
     applications = Application.objects.filter(id=pk, volunteer=request.user)
     if request.method == 'POST':
         applications.delete()
-        return redirect('application_list')
+        return redirect('applications')
 
-    if not applications:
-        return redirect('application_list')
 
     application = applications.get()
 
@@ -159,7 +155,8 @@ def register(request):
         user = form.save(commit=False)
         user.set_password(form.cleaned_data['password'])
         user.save()
-        group, created = Group.objects.get_or_create(name='Users')
+        Group.objects.get_or_create(name='Users')
+        group = Group.objects.get(name='Users')
         user.groups.add(group)
         login(request, user)
         return redirect('profile')
@@ -196,6 +193,19 @@ def profile(request):
     return render(request, 'profile.html')
 
 
+@login_required
+def edit_profile(request):
+    form = ProfileForm(instance=request.user)
+    if request.method == 'POST':
+        form = ProfileForm(request.POST, request.FILES, instance=request.user)
+
+    if form.is_valid():
+        form.save()
+        return redirect('profile')
+
+    return render(request, 'edit_profile.html', {'form': form})
+
+
 def send_test_email(email):
     subject = 'Проверка почты'
     message = 'Привет! Это тестовое письмо.'
@@ -204,41 +214,36 @@ def send_test_email(email):
     return send_mail(subject, message, None, recipients)
 
 
-
-
-
 @login_required
 def change_password(request):
+    form = PasswordChangeForm(request.user)
     if request.method == 'POST':
         form = PasswordChangeForm(request.user, request.POST)
 
-        if form.is_valid():
-            user = form.save()
-            update_session_auth_hash(request, user)
-            return redirect('profile')
-    else:
-        form = PasswordChangeForm(request.user)
+    if form.is_valid():
+        user = form.save()
+        update_session_auth_hash(request, user)
+        return redirect('profile')
 
-    return render(request, 'change_password.html', {'form' : form})
+    return render(request, 'change_password.html', {'form': form})
 
 
-def fund_list(request):
-    funds = Fund.objects.annotate(total=Sum('moneydonation__amount', default=0))
-    admin_user = admin_group(request.user)
+def funds(request):
+    funds = Fund.objects.all()
 
-    return render(request, 'fund_list.html', {'funds': funds, 'admin_user': admin_user})
+    return render(request, 'fund_list.html', {'funds': funds})
 
 
 @login_required
-@user_passes_test(admin_group, login_url='fund_list', redirect_field_name=None)
-def fund_create(request):
+@user_passes_test(admin_group, login_url='funds', redirect_field_name=None)
+def add_fund(request):
     form = FundForm()
     if request.method == 'POST':
         form = FundForm(request.POST)
 
     if form.is_valid():
         form.save()
-        return redirect('fund_list')
+        return redirect('funds')
 
     return render(request, 'fund_form.html', {'form': form})
 
@@ -246,8 +251,6 @@ def fund_create(request):
 @login_required
 def donate_money(request, pk):
     funds = Fund.objects.filter(id=pk)
-
-
     fund = funds.get()
     form = MoneyDonationForm()
     if request.method == 'POST':
@@ -262,9 +265,6 @@ def donate_money(request, pk):
 
     donations = MoneyDonation.objects.filter(user=request.user)
     return render(request, 'donate_money.html', {'form': form, 'donations': donations, 'fund': fund})
-
-
-
 
 
 @login_required
@@ -284,14 +284,7 @@ def donate_items(request, pk):
         return redirect('donate_items', pk=fund.pk)
 
     donations = ItemDonation.objects.filter(user=request.user)
-
-
     return render(request, 'donate_items.html', {'form': form, 'donations': donations, 'fund': fund})
 
 
-
-# сделай мне везде поиск где возможно и поиск по имени самое главное сделай код максимално легким без сложных функции 
-
-
-
-
+# ---------------------------------

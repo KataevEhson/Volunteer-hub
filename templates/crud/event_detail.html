@@ -3,12 +3,17 @@
 {% block title %}{{ event }}{% endblock %}
 
 {% block content %}
-    <div class="hero">
+    <div class="hero photo-hero">
+        {% if event.photo %}
+            <img class="hero-photo event-hero-photo" src="{{ event.photo.url }}" alt="">
+        {% else %}
+            <div class="hero-photo hero-photo-events" aria-hidden="true"></div>
+        {% endif %}
         <div class="hero-copy">
             <h1>{{ event }}</h1>
             <p>{{ event.category.name }} · {{ event.starts_at }} · Мест: {{ event.capacity }}</p>
         </div>
-        <a class="button secondary" href="{% url 'event_list' %}">К списку событий</a>
+        <a class="button secondary" href="{% url 'events' %}">К списку событий</a>
     </div>
 
     {% regroup applications|dictsort:"volunteer_id" by volunteer as participants %}

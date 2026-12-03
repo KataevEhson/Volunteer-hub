@@ -6,7 +6,7 @@ from .models import Application, Event, Fund, ItemDonation, MoneyDonation, User
 class EventForm(forms.ModelForm):
     class Meta:
         model = Event
-        fields = ['title', 'starts_at', 'capacity', 'category', 'skills']
+        fields = ['title', 'starts_at', 'capacity', 'category', 'skills', 'photo']
 
 
 class ApplicationForm(forms.ModelForm):
@@ -16,15 +16,12 @@ class ApplicationForm(forms.ModelForm):
 
 
 class RegisterForm(forms.ModelForm):
-    email = forms.EmailField(label='Почта')
-    password = forms.CharField(label='Пароль', widget=forms.PasswordInput)
+    email = forms.EmailField()
+    password = forms.CharField(widget=forms.PasswordInput)
 
     class Meta:
         model = User
         fields = ['username', 'email', 'phone', 'photo', 'password']
-        labels = {'username': 'Логин', 'phone': 'Телефон', 'photo': 'Фото'}
-
-
 
 
 class MoneyDonationForm(forms.ModelForm):
@@ -41,16 +38,12 @@ class MoneyDonationForm(forms.ModelForm):
 
 
 class ItemDonationForm(forms.ModelForm):
+    quantity = forms.IntegerField(label='Количество', min_value=1, initial=1)
+
     class Meta:
         model = ItemDonation
         fields = ['title', 'quantity']
-        labels = {'title': 'Название вещи', 'quantity': 'Количество'}
-
-    def clean_quantity(self):
-        quantity = self.cleaned_data['quantity']
-        if quantity == 0:
-            raise forms.ValidationError('Укажи хотя бы одну вещь.')
-        return quantity
+        labels = {'title': 'Название вещи'}
 
 
 class FundForm(forms.ModelForm):
@@ -58,3 +51,11 @@ class FundForm(forms.ModelForm):
         model = Fund
         fields = ['name']
         labels = {'name': 'Название фонда'}
+
+
+class ProfileForm(forms.ModelForm):
+    photo = forms.ImageField(required=False, widget=forms.FileInput)
+
+    class Meta:
+        model = User
+        fields = ['username', 'photo']

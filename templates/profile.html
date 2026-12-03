@@ -2,37 +2,42 @@
 {% block title %}Профиль{% endblock %}
 {% block content %}
 <section class="profile">
-    <div class="hero">
-        <div class="hero-copy">
-            <h1>Профиль</h1>
-            <p>{{ user.username }} · выберите раздел для работы с волонтёрскими событиями.</p>
-        </div>
+    <div class="hero profile-hero">
         {% if user.photo %}
-            <img class="avatar" src="{{ user.photo.url }}" alt="Фото профиля">
+            <img class="avatar profile-avatar" src="{{ user.photo.url }}" alt="Фото профиля">
+        {% else %}
+            <span class="avatar profile-avatar profile-initial" aria-hidden="true">{{ user.username|slice:':1'|upper }}</span>
         {% endif %}
-        <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button class="button secondary" type="submit">Выйти</button>
-        </form>
+        <div class="hero-copy">
+            <h1>{{ user.username }}</h1>
+            <p>Ваш профиль</p>
+        </div>
+        <div class="actions profile-tools">
+            <a class="button primary" href="{% url 'edit_profile' %}">Изменить профиль</a>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="button secondary" type="submit">Выйти</button>
+            </form>
+        </div>
     </div>
     <div class="section-title"><h2>Разделы проекта</h2></div>
     <nav class="profile-links" aria-label="Разделы">
-        <a class="section-card" href="{% url 'event_list' %}">
+        <a class="section-card" href="{% url 'events' %}">
             <span class="card-arrow" aria-hidden="true">↗</span>
             <strong>События</strong>
             <span>Время начала, места и навыки для участия.</span>
         </a>
-        <a class="section-card" href="{% url 'skill_list' %}">
+        <a class="section-card" href="{% url 'skills' %}">
             <span class="card-arrow" aria-hidden="true">↗</span>
             <strong>Навыки</strong>
             <span>Список навыков, которые можно указать в событии.</span>
         </a>
-        <a class="section-card" href="{% url 'application_list' %}">
+        <a class="section-card" href="{% url 'applications' %}">
             <span class="card-arrow" aria-hidden="true">↗</span>
             <strong>Заявки</strong>
             <span>Заявки волонтёров на участие в событиях.</span>
         </a>
-        <a class="section-card" href="{% url 'fund_list' %}">
+        <a class="section-card" href="{% url 'funds' %}">
             <span class="card-arrow" aria-hidden="true">↗</span>
             <strong>Фонды и пожертвования</strong>
             <span>Выберите фонд, чтобы пожертвовать тестовые деньги или вещи.</span>
@@ -52,5 +57,7 @@
             </div>
         {% endif %}
     </nav>
+
+    <div class="section-title"><h2>Выберите, чем помочь</h2></div>
 </section>
 {% endblock %}

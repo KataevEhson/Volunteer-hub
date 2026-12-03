@@ -4,12 +4,12 @@
 
 {% block content %}
     <div class="hero"><h1>{% if form.instance.pk %}Изменить событие{% else %}Добавить событие{% endif %}</h1></div>
-    <form class="panel" method="post">
+    <form class="panel" method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {% include 'crud/form_fields.html' %}
         <div class="actions">
             <button class="button primary" type="submit">Сохранить</button>
-            <a class="button secondary" href="{% url 'event_list' %}">Назад</a>
+            <a class="button secondary" href="{% url 'events' %}">Назад</a>
         </div>
     </form>
 {% endblock %}

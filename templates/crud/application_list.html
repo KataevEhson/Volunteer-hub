@@ -1,14 +1,17 @@
 {% extends 'crud/base.html' %}
+{% load admin_tags %}
 
 {% block title %}Заявки{% endblock %}
 
 {% block content %}
-    <div class="hero">
+    {% admin_group request.user as admin_user %}
+    <div class="hero photo-hero">
+        <div class="hero-photo hero-photo-applications" aria-hidden="true"></div>
         <div class="hero-copy">
             <h1>Заявки</h1>
             <p>Просматривайте, кто подал заявку и на какое событие.</p>
         </div>
-        <a class="button primary" href="{% url 'application_create' %}">＋ Добавить заявку</a>
+        <a class="button primary" href="{% url 'add_application' %}">＋ Добавить заявку</a>
     </div>
 
     <div class="section-title">
@@ -17,19 +20,37 @@
     <ul class="records">
         {% for item in applications %}
             <li class="record">
-                <div class="record-name">{% include 'crud/item.html' %}<span class="detail">{% if item.status %}Принята{% else %}Не принята{% endif %}</span></div>
+                <div class="participant">
+                    {% if item.volunteer.photo %}
+                        <img class="participant-photo" src="{{ item.volunteer.photo.url }}" alt="" width="52" height="52" loading="lazy">
+                    {% else %}
+                        <span class="participant-photo participant-initial" aria-hidden="true">{{ item.volunteer.username|slice:':1'|upper }}</span>
+                    {% endif %}
+                    <div class="record-name">
+                        {% include 'crud/item.html' %}
+                        <span class="detail">{% if item.status %}Принята{% else %}Не принята{% endif %}</span>
+                        {% if admin_user or request.user.id == item.volunteer_id %}
+                            {% if item.volunteer.phone %}
+                                <a class="detail application-contact" href="tel:{{ item.volunteer.phone|cut:' '|urlencode:'+' }}">{{ item.volunteer.phone }}</a>
+                            {% endif %}
+                            {% if item.volunteer.email %}
+                                <a class="detail application-contact" href="mailto:{{ item.volunteer.email|urlencode:'@' }}">{{ item.volunteer.email }}</a>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
                 <div class="actions">
                     {% if admin_user and not item.status %}
-                        <form method="post" action="{% url 'application_accept' item.pk %}">
+                        <form method="post" action="{% url 'accept_application' item.pk %}">
                             {% csrf_token %}
                             <button class="button primary" type="submit">Принять</button>
                         </form>
                     {% endif %}
                     {% if request.user.id == item.volunteer_id %}
                         {% if not item.status %}
-                            <a class="button secondary" href="{% url 'application_update' item.pk %}">Изменить</a>
+                            <a class="button secondary" href="{% url 'edit_application' item.pk %}">Изменить</a>
                         {% endif %}
-                        <a class="button danger" href="{% url 'application_delete' item.pk %}">Удалить</a>
+                        <a class="button danger" href="{% url 'delete_application' item.pk %}">Удалить</a>
                     {% endif %}
                 </div>
             </li>

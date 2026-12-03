@@ -7,7 +7,7 @@
             {% if field.name == 'username' %}Логин
             {% elif field.name == 'email' %}Электронная почта
             {% elif field.name == 'phone' %}Телефон
-            {% elif field.name == 'photo' %}Фото профиля
+            {% elif field.name == 'photo' %}{% if form.title %}Фото события{% else %}Фото профиля{% endif %}
             {% elif field.name == 'password' %}Пароль
             {% elif field.name == 'title' %}Название события
             {% elif field.name == 'starts_at' %}Дата и время начала

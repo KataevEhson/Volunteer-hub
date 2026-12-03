@@ -1,19 +1,20 @@
 {% extends 'crud/base.html' %}
 {% block title %}Пожертвовать деньги{% endblock %}
 {% block content %}
-    <div class="hero">
+    <div class="hero photo-hero">
+        <div class="hero-photo hero-photo-funds" aria-hidden="true"></div>
         <div class="hero-copy">
             <h1>Пожертвовать деньги</h1>
             <p>Фонд «{{ fund.name }}». Укажите сумму в сомони. Это тестовое пожертвование, деньги не списываются.</p>
         </div>
     </div>
 
-    <form class="panel" method="post">
+    <form class="panel" method="post" action="{% url 'donate_money' fund.pk %}">
         {% csrf_token %}
         {{ form.as_p }}
         <div class="actions">
             <button class="button primary" type="submit">Записать пожертвование</button>
-            <a class="button secondary" href="{% url 'fund_list' %}">К фондам</a>
+            <a class="button secondary" href="{% url 'funds' %}">К фондам</a>
         </div>
     </form>
 

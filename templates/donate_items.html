@@ -1,28 +1,29 @@
 {% extends 'crud/base.html' %}
 {% block title %}Пожертвовать вещи{% endblock %}
 {% block content %}
-    <div class="hero">
+    <div class="hero photo-hero">
+        <div class="hero-photo hero-photo-funds" aria-hidden="true"></div>
         <div class="hero-copy">
             <h1>Пожертвовать вещи</h1>
-            <p>Фонд «{{ fund.name }}». Укажите вещи и количество.</p>
+            <p>Фонд «{{ fund.name }}». Укажите вещь и количество. После сохранения вещь сразу появится в списке пожертвований.</p>
         </div>
     </div>
 
-    <form class="panel" method="post">
+    <form class="panel" method="post" action="{% url 'donate_items' fund.pk %}">
         {% csrf_token %}
         {{ form.as_p }}
         <div class="actions">
-            <button class="button primary" type="submit">Оставить заявку</button>
-            <a class="button secondary" href="{% url 'fund_list' %}">К фондам</a>
+            <button class="button primary" type="submit">Пожертвовать вещи</button>
+            <a class="button secondary" href="{% url 'funds' %}">К фондам</a>
         </div>
     </form>
 
-    <div class="section-title"><h2>Мои заявки на передачу вещей</h2></div>
+    <div class="section-title"><h2>Мои пожертвованные вещи</h2></div>
     <ul class="records">
         {% for donation in donations %}
             <li class="record"><strong>{{ donation.title }}</strong><span>{% if donation.fund %}{{ donation.fund.name }}{% else %}Фонд не указан{% endif %}</span><span>{{ donation.quantity }} шт.</span></li>
         {% empty %}
-            <li class="empty">Пока нет заявок.</li>
+            <li class="empty">Пока нет пожертвованных вещей.</li>
         {% endfor %}
     </ul>
 {% endblock %}

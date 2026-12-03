@@ -6,25 +6,26 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Волонтёрство{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/volunteer.css' %}?v=obsidian-7">
-    <script src="{% static 'js/pointer-light.js' %}" defer></script>
+    <link rel="stylesheet" href="{% static 'css/volunteer.css' %}?v=noir-23">
+    <script src="{% static 'js/pointer-light.js' %}?v=2" defer></script>
 </head>
 <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="ambient-light" aria-hidden="true"></div>
     <div class="layout{% if user.is_authenticated %} dashboard{% endif %}">
-        <header class="site-header">
-            <a class="brand" href="{% url 'profile' %}">
-                <span class="brand-mark" aria-hidden="true">В</span>
-                Волонтёрство
+        <header class="site-header" id="top">
+            <a class="brand" href="{% url 'home' %}">
+                <span class="brand-mark" aria-hidden="true"><span class="brand-symbol"></span></span>
+                <span class="brand-wordmark">Volunteer <strong>Hub</strong></span>
             </a>
             {% if user.is_authenticated %}
                 {% with route=request.resolver_match.url_name %}
                 <nav class="main-nav" aria-label="Главное меню">
-                    <a href="{% url 'profile' %}"{% if route == 'profile' or request.path == '/' %} aria-current="page"{% endif %}>Профиль</a>
-                    <a href="{% url 'event_list' %}"{% if route == 'event_list' %} aria-current="page"{% endif %}>События</a>
-                    <a href="{% url 'skill_list' %}"{% if route == 'skill_list' %} aria-current="page"{% endif %}>Навыки</a>
-                    <a href="{% url 'application_list' %}"{% if route == 'application_list' %} aria-current="page"{% endif %}>Заявки</a>
-                    <a href="{% url 'fund_list' %}"{% if route == 'fund_list' %} aria-current="page"{% endif %}>Фонды</a>
+                    <a href="{% url 'profile' %}"{% if route == 'profile' or route == 'edit_profile' or request.path == '/' %} aria-current="page"{% endif %}>Профиль</a>
+                    <a href="{% url 'events' %}"{% if route == 'events' or route == 'event' or route == 'add_event' or route == 'edit_event' or route == 'delete_event' %} aria-current="page"{% endif %}>События</a>
+                    <a href="{% url 'skills' %}"{% if route == 'skills' %} aria-current="page"{% endif %}>Навыки</a>
+                    <a href="{% url 'applications' %}"{% if route == 'applications' or route == 'add_application' or route == 'edit_application' or route == 'delete_application' %} aria-current="page"{% endif %}>Заявки</a>
+                    <a href="{% url 'funds' %}"{% if route == 'funds' or route == 'add_fund' or route|slice:':7' == 'donate_' %} aria-current="page"{% endif %}>Фонды</a>
                 </nav>
                 {% endwith %}
             {% else %}
@@ -42,6 +43,38 @@
                 {% endif %}
             {% endwith %}
         </main>
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div class="footer-intro">
+                    <a class="footer-brand brand" href="{% url 'home' %}">
+                        <span class="brand-mark" aria-hidden="true"><span class="brand-symbol"></span></span>
+                        <span class="brand-wordmark">Volunteer <strong>Hub</strong></span>
+                    </a>
+                    <p>Площадка для волонтёрских событий, заявок на участие и помощи фондам.</p>
+                </div>
+                <nav class="footer-nav" aria-label="Разделы проекта">
+                    <strong>Разделы</strong>
+                    <a href="{% url 'events' %}">События</a>
+                    <a href="{% url 'skills' %}">Навыки</a>
+                    <a href="{% url 'applications' %}">Заявки</a>
+                    <a href="{% url 'funds' %}">Фонды</a>
+                </nav>
+                <nav class="footer-nav" aria-label="Аккаунт">
+                    <strong>Аккаунт</strong>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'profile' %}">Мой профиль</a>
+                        <a href="{% url 'change_password' %}">Сменить пароль</a>
+                    {% else %}
+                        <a href="{% url 'login' %}">Войти</a>
+                        <a href="{% url 'register' %}">Зарегистрироваться</a>
+                    {% endif %}
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <span>Volunteer Hub · {% now "Y" %}</span>
+                <a href="#top">Наверх ↑</a>
+            </div>
+        </footer>
     </div>
 </body>
 </html>

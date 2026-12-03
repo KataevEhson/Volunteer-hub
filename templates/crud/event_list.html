@@ -3,33 +3,45 @@
 {% block title %}События{% endblock %}
 
 {% block content %}
-    <div class="hero">
+    <div class="hero photo-hero">
+        <div class="hero-photo hero-photo-events" aria-hidden="true"></div>
         <div class="hero-copy">
             <h1>События</h1>
             <p>Просматривайте волонтёрские события, время начала и количество мест.</p>
         </div>
         {% if perms.volunteer.add_event %}
-            <a class="button primary" href="{% url 'event_create' %}">＋ Добавить событие</a>
+            <a class="button primary" href="{% url 'add_event' %}">＋ Добавить событие</a>
         {% endif %}
     </div>
 
     <div class="section-title">
         <h2>Все записи</h2><span>{{ events|length }}</span>
     </div>
-    <ul class="records">
-        {% for item in events %}
-            <li class="record">
-                <div class="record-name">{% include 'crud/item.html' %}</div>
-                <div class="actions">
-                    <a class="button secondary" href="{% url 'event_detail' item.pk %}">Подробнее</a>
-                    {% if request.user.id == item.organizer_id %}
-                        <a class="button secondary" href="{% url 'event_update' item.pk %}">Изменить</a>
-                        <a class="button danger" href="{% url 'event_delete' item.pk %}">Удалить</a>
-                    {% endif %}
-                </div>
-            </li>
-        {% empty %}
-            <li class="empty">Здесь появятся добавленные события.</li>
-        {% endfor %}
-    </ul>
+
+    <div class="event-layout-filtered">
+        <ul class="records">
+            {% for item in events %}
+                <li class="record">
+                    <div class="event-card-content">
+                        {% if item.photo %}
+                            <img class="event-card-photo" src="{{ item.photo.url }}" alt="" width="136" height="92" loading="lazy">
+                        {% endif %}
+                        <div class="record-name">
+                            {% include 'crud/item.html' %}
+                            <span class="detail">{{ item.category.name }}</span>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <a class="button secondary" href="{% url 'event' item.pk %}">Подробнее</a>
+                        {% if request.user.id == item.organizer_id %}
+                            <a class="button secondary" href="{% url 'edit_event' item.pk %}">Изменить</a>
+                            <a class="button danger" href="{% url 'delete_event' item.pk %}">Удалить</a>
+                        {% endif %}
+                    </div>
+                </li>
+            {% empty %}
+                <li class="empty">Здесь появятся добавленные события.</li>
+            {% endfor %}
+        </ul>
+    </div>
 {% endblock %}

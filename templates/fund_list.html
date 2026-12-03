@@ -1,14 +1,17 @@
 {% extends 'crud/base.html' %}
+{% load admin_tags %}
 {% block title %}Фонды{% endblock %}
 
 {% block content %}
-    <div class="hero">
+    {% admin_group request.user as admin_user %}
+    <div class="hero photo-hero">
+        <div class="hero-photo hero-photo-funds" aria-hidden="true"></div>
         <div class="hero-copy">
             <h1>Фонды</h1>
             <p>Выберите фонд, чтобы пожертвовать вещи или тестовую сумму. Деньги не списываются.</p>
         </div>
         {% if admin_user %}
-            <a class="button primary" href="{% url 'fund_create' %}">Создать фонд</a>
+            <a class="button primary" href="{% url 'add_fund' %}">Создать фонд</a>
         {% endif %}
     </div>
 
