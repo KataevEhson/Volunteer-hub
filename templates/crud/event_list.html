@@ -1,5 +1,5 @@
 {% extends 'crud/base.html' %}
-{% load category_menu %}
+{% load category_menu static %}
 
 {% block title %}События{% endblock %}
 
@@ -22,18 +22,42 @@
     {% url 'events' as back_url %}
     {% include 'crud/search.html' with label='Название события' %}
 
+    <section class="section-card events-map-panel">
+        <div class="event-map-heading">
+            <div>
+                <span class="detail">Места встреч</span>
+                <h2>Карта событий</h2>
+            </div>
+        </div>
+        <div id="events-map" aria-label="Общая карта событий"></div>
+        <div class="event-address-list">
+            {% for item in events %}
+                {% if item.title or item.address %}
+                    <div class="event-address" data-address="{{ item.address|escape }}" data-title="{{ item.title|escape }}">
+                        <strong>{{ item.title }}</strong>
+                        <span>{{ item.address }}</span>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{% static 'js/events-map.js' %}?v=2"></script>
+
     <div class="event-layout-filtered">
         <ul class="records">
             {% for item in events %}
                 <li class="record">
                     <div class="event-card-content">
+                        <div class="record-name">
+                            {% include 'crud/item.html' %}
+                            <span class="detail">{{ item.category.name }} · {{ item.starts_at }} · Мест: {{ item.capacity }}</span>
+                            <span class="detail">{{ item.address }}</span>
+                        </div>
                         {% if item.photo %}
                             <img class="event-card-photo" src="{{ item.photo.url }}" alt="" width="136" height="92" loading="lazy">
                         {% endif %}
-                        <div class="record-name">
-                            {% include 'crud/item.html' %}
-                            <span class="detail">{{ item.category.name }}</span>
-                        </div>
                     </div>
                     <div class="actions">
                         <a class="button secondary" href="{% url 'event' item.pk %}">Подробнее</a>

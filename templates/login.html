@@ -12,7 +12,17 @@
     <form class="panel auth-panel" method="post">
         <h2>Вход в аккаунт</h2>
         {% csrf_token %}
-        {% include 'crud/form_fields.html' %}
+        {% if error %}
+            <p class="errorlist" role="alert">{{ error }}</p>
+        {% endif %}
+        <p>
+            <label for="username">Логин</label>
+            <input id="username" name="username" value="{{ request.POST.username }}" placeholder="Например, volunteer01" autocomplete="username" autocapitalize="none" maxlength="150" required>
+        </p>
+        <p>
+            <label for="password">Пароль</label>
+            <input id="password" type="password" name="password" autocomplete="current-password" required>
+        </p>
         <div class="actions">
             <button class="button primary" type="submit">Войти</button>
             <a class="button secondary" href="{% url 'register' %}">Регистрация</a>

@@ -1,4 +1,3 @@
-import django.core.validators
 from django.conf import settings
 from django.db import migrations, models
 
@@ -14,7 +13,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('title', models.CharField(max_length=120)),
-                ('video', models.FileField(upload_to='lessons/', validators=[django.core.validators.FileExtensionValidator(['mp4', 'webm'])])),
+                ('video', models.FileField(upload_to='lessons/')),
                 ('author', models.ForeignKey(on_delete=models.CASCADE, to=settings.AUTH_USER_MODEL)),
             ],
         ),

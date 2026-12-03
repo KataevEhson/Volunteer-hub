@@ -11,6 +11,7 @@
             {% elif field.name == 'password' %}Пароль
             {% elif field.name == 'title' %}Название события
             {% elif field.name == 'starts_at' %}Дата и время начала
+            {% elif field.name == 'address' %}Адрес события
             {% elif field.name == 'capacity' %}Количество мест
             {% elif field.name == 'category' %}Категория
             {% elif field.name == 'skills' %}Навыки
@@ -31,6 +32,8 @@
             <input id="{{ field.id_for_label }}" name="{{ field.html_name }}" type="text" value="{{ field.value|default_if_none:'' }}" placeholder="Например, Уборка парка" maxlength="120" required>
         {% elif field.name == 'starts_at' %}
             <input id="{{ field.id_for_label }}" name="{{ field.html_name }}" type="text" value="{{ field.value|default_if_none:'' }}" placeholder="Например, 15.12.2026 в 10:00" required>
+        {% elif field.name == 'address' %}
+            <input id="{{ field.id_for_label }}" name="{{ field.html_name }}" type="text" value="{{ field.value|default_if_none:'' }}" placeholder="Например, Душанбе, парк Рудаки" maxlength="200" required>
         {% elif field.name == 'capacity' %}
             <input id="{{ field.id_for_label }}" name="{{ field.html_name }}" type="number" value="{{ field.value|default_if_none:'' }}" placeholder="Например, 25" required>
         {% elif field.name == 'category' or field.name == 'skills' or field.name == 'event' %}

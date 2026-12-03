@@ -12,7 +12,29 @@
     <form class="panel auth-panel" method="post" enctype="multipart/form-data">
         <h2>Данные аккаунта</h2>
         {% csrf_token %}
-        {% include 'crud/form_fields.html' %}
+        {% for error in errors %}
+            <p class="errorlist" role="alert">{{ error }}</p>
+        {% endfor %}
+        <p>
+            <label for="username">Логин</label>
+            <input id="username" name="username" value="{{ request.POST.username }}" placeholder="Например, volunteer01" autocomplete="username" autocapitalize="none" maxlength="150" required>
+        </p>
+        <p>
+            <label for="email">Почта</label>
+            <input id="email" type="email" name="email" value="{{ request.POST.email }}" placeholder="Например, volunteer@example.com" autocomplete="email" required>
+        </p>
+        <p>
+            <label for="phone">Телефон</label>
+            <input id="phone" type="tel" name="phone" value="{{ request.POST.phone }}" placeholder="Например, +992 900 00 00 00" autocomplete="tel" required>
+        </p>
+        <p>
+            <label for="photo">Фото</label>
+            <input id="photo" type="file" name="photo" accept="image/*" required>
+        </p>
+        <p>
+            <label for="password">Пароль</label>
+            <input id="password" type="password" name="password" autocomplete="new-password" required>
+        </p>
         <div class="actions">
             <button class="button primary" type="submit">Зарегистрироваться</button>
             <a class="button secondary" href="{% url 'login' %}">Войти</a>

@@ -1,4 +1,3 @@
-from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from datetime import datetime
@@ -22,6 +21,7 @@ class Skill(models.Model):
 class Event(models.Model):
    title = models.CharField(max_length=120)
    photo = models.ImageField(upload_to='events/', blank=True)
+   address = models.CharField(max_length=200)
    starts_at = models.CharField() 
    capacity = models.IntegerField()
    category = models.ForeignKey(Category, on_delete=models.CASCADE)
@@ -79,5 +79,5 @@ class ItemDonation(models.Model):
 
 class VideoLesson(models.Model):
     title = models.CharField(max_length=120)
-    video = models.FileField(upload_to='lessons/', validators=[FileExtensionValidator(['mp4', 'webm'])])
+    video = models.FileField(upload_to='lessons/')
     author = models.ForeignKey(User, on_delete=models.CASCADE)

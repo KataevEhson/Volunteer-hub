@@ -6,22 +6,13 @@ from .models import Application, Event, Fund, ItemDonation, MoneyDonation, User,
 class EventForm(forms.ModelForm):
     class Meta:
         model = Event
-        fields = ['title', 'starts_at', 'capacity', 'category', 'skills', 'photo']
+        fields = ['title', 'starts_at', 'capacity', 'category', 'skills', 'photo', 'address']
 
 
 class ApplicationForm(forms.ModelForm):
     class Meta:
         model = Application
         fields = ['event']
-
-
-class RegisterForm(forms.ModelForm):
-    email = forms.EmailField()
-    password = forms.CharField(widget=forms.PasswordInput)
-
-    class Meta:
-        model = User
-        fields = ['username', 'email', 'phone', 'photo', 'password']
 
 
 class MoneyDonationForm(forms.ModelForm):
@@ -44,13 +35,6 @@ class ItemDonationForm(forms.ModelForm):
         model = ItemDonation
         fields = ['title', 'quantity']
         labels = {'title': 'Название вещи'}
-
-
-class FundForm(forms.ModelForm):
-    class Meta:
-        model = Fund
-        fields = ['name']
-        labels = {'name': 'Название фонда'}
 
 
 class ProfileForm(forms.ModelForm):

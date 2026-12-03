@@ -21,6 +21,9 @@ ALLOWED_HOSTS = ['*']
 # python manage.py runserver 192.168.0.206:8000
 
 
+# My github https://github.com/KataevEhson/Volunteer-hub
+
+
 
 INSTALLED_APPS = [
     'django.contrib.admin',

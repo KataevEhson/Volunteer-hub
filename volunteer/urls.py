@@ -33,7 +33,6 @@ urlpatterns = [
     path('delete_application/<int:pk>/', delete_application, name='delete_application'),
 
     path('funds/', funds, name='funds'),
-    path('add_fund/', add_fund, name='add_fund'),
     path('donate_money/', funds),
     path('donate_items/', funds),
     path('donate_money/<int:pk>/', donate_money, name='donate_money'),

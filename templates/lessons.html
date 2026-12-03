@@ -14,25 +14,101 @@
         {% endif %}
     </div>
 
-    {% if videos %}
-        <div class="section-title"><h2>Все уроки</h2></div>
-    {% endif %}
+    <div class="section-title"><h2>Школьные уроки</h2></div>
     <div class="lesson-grid">
-        {% for lesson in videos %}
-            <article class="section-card lesson-card">
-                <video controls playsinline preload="metadata" src="{{ lesson.video.url }}" aria-label="{{ lesson.title }}"></video>
-                <div class="lesson-info">
-                    <h2>{{ lesson.title }}</h2>
-                    {% if user.id == lesson.author_id %}
-                        <form method="post" action="{% url 'delete_lesson' lesson.pk %}">
-                            {% csrf_token %}
-                            <button class="button danger" type="submit">Удалить урок</button>
-                        </form>
-                    {% endif %}
+        <article class="section-card lesson-card">
+            <iframe src="https://www.youtube-nocookie.com/embed/vqrrezsLAAE" title="Сложение и вычитание дробей" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="lesson-info">
+                <div>
+                    <p>Математика · 5 класс</p>
+                    <h2>Сложение и вычитание дробей</h2>
                 </div>
-            </article>
-        {% empty %}
-            <p class="empty">Видеоуроков пока нет.</p>
-        {% endfor %}
+                <a class="button secondary" href="https://www.youtube.com/watch?v=vqrrezsLAAE">Смотреть на YouTube</a>
+            </div>
+        </article>
+        <article class="section-card lesson-card">
+            <iframe src="https://www.youtube-nocookie.com/embed/6ANbt_wImFc" title="Самостоятельные и служебные части речи" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="lesson-info">
+                <div>
+                    <p>Русский язык · 3 класс</p>
+                    <h2>Самостоятельные и служебные части речи</h2>
+                </div>
+                <a class="button secondary" href="https://www.youtube.com/watch?v=6ANbt_wImFc">Смотреть на YouTube</a>
+            </div>
+        </article>
+        <article class="section-card lesson-card">
+            <iframe src="https://www.youtube-nocookie.com/embed/JEf-0xH4uwo" title="Глагол to be: am, is, are" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="lesson-info">
+                <div>
+                    <p>Английский язык · для начинающих</p>
+                    <h2>Глагол to be: am, is, are</h2>
+                </div>
+                <a class="button secondary" href="https://www.youtube.com/watch?v=JEf-0xH4uwo">Смотреть на YouTube</a>
+            </div>
+        </article>
     </div>
+
+    <div class="section-title"><h2>Другие школьные предметы</h2></div>
+    <div class="subject-grid">
+        <article class="section-card subject-card">
+            <img src="https://www.ucr.ac.cr/medios/fotos/2013/IMG_2613_web-00-nov-99.jpg" alt="Учебные тетради и материалы для занятий" loading="lazy">
+            <div><span>5–9 класс</span><h3>Математика</h3><p>Дроби, проценты, уравнения и геометрия.</p></div>
+            <a href="https://www.ucr.ac.cr/noticias/2013/8/02/debemos-reivindicar-la-accion-social.html" target="_blank" rel="noopener">Фото: UCR ↗</a>
+        </article>
+        <article class="section-card subject-card">
+            <img src="https://www.veo.com.vn/about-veo/program-csr-720.webp" alt="Занятие в школьном классе" loading="lazy">
+            <div><span>1–9 класс</span><h3>Русский язык</h3><p>Части речи, правописание и работа с текстом.</p></div>
+            <a href="https://www.veo.com.vn/" target="_blank" rel="noopener">Фото: VEO ↗</a>
+        </article>
+        <article class="section-card subject-card">
+            <img src="https://www.cghs.school.nz/wp-content/uploads/2023/11/IMG_8211.jpg" alt="Школьный опыт с микроскопом" loading="lazy">
+            <div><span>5–11 класс</span><h3>Биология</h3><p>Клетки, растения, животные и организм человека.</p></div>
+            <a href="https://www.cghs.school.nz/international/" target="_blank" rel="noopener">Фото: Christchurch Girls’ High School ↗</a>
+        </article>
+        <article class="section-card subject-card">
+            <img src="https://parkprimary.org/i/photos/Gallery/Home/banner_1.jpg" alt="Ученики изучают глобус" loading="lazy">
+            <div><span>1–9 класс</span><h3>География</h3><p>Материки, страны, карты и природные зоны.</p></div>
+            <a href="https://parkprimary.org/Learning/Personal-Development/" target="_blank" rel="noopener">Фото: Park Primary ↗</a>
+        </article>
+        <article class="section-card subject-card">
+            <img src="https://www.st-marysfields.leicester.sch.uk/content/uploads/sites/28/2024/07/ca32dc5f3c944e8cadbc575b8f504347.jpg" alt="Глобус на школьном занятии" loading="lazy">
+            <div><span>5–11 класс</span><h3>История</h3><p>Древний мир, важные события и история Таджикистана.</p></div>
+            <a href="https://www.st-marysfields.leicester.sch.uk/" target="_blank" rel="noopener">Фото: St Mary’s Field Academy ↗</a>
+        </article>
+        <article class="section-card subject-card">
+            <img src="https://www.appliedsciencetutoring.co.uk/one-to-one-tutition" alt="Лабораторное оборудование для урока физики" loading="lazy">
+            <div><span>7–11 класс</span><h3>Физика</h3><p>Движение, энергия, электричество и простые опыты.</p></div>
+            <a href="https://www.appliedsciencetutoring.co.uk/one-to-one-tutition" target="_blank" rel="noopener">Фото: Applied Science Tutoring ↗</a>
+        </article>
+        <article class="section-card subject-card">
+            <img src="https://bis-oran.com/images/school/ai-lab.jpg" alt="Ученики занимаются за компьютерами" loading="lazy">
+            <div><span>5–11 класс</span><h3>Информатика</h3><p>Компьютерная грамотность, алгоритмы и основы кода.</p></div>
+            <a href="https://bis-oran.com/school" target="_blank" rel="noopener">Фото: British International School Oran ↗</a>
+        </article>
+        <article class="section-card subject-card">
+            <img src="https://ist.org.vn/uploads/images/2022/11/26/du-lich-thien-nguyen-1669448914.jpg" alt="Волонтёр помогает ученикам на занятии" loading="lazy">
+            <div><span>1–11 класс</span><h3>Окружающий мир</h3><p>Природа, экология и бережное отношение к планете.</p></div>
+            <a href="https://ist.org.vn/du-lich-tinh-nguyen-trong-moi-quan-he-voi-phat-trien-ben-vung-211.html" target="_blank" rel="noopener">Фото: IST ↗</a>
+        </article>
+    </div>
+
+    {% if videos %}
+        <div class="section-title"><h2>Уроки сообщества</h2></div>
+        <div class="lesson-grid">
+            {% for lesson in videos %}
+                <article class="section-card lesson-card">
+                    <video controls playsinline preload="metadata" src="{{ lesson.video.url }}" aria-label="{{ lesson.title }}"></video>
+                    <div class="lesson-info">
+                        <h2>{{ lesson.title }}</h2>
+                        {% if user.id == lesson.author_id %}
+                            <form method="post" action="{% url 'delete_lesson' lesson.pk %}">
+                                {% csrf_token %}
+                                <button class="button danger" type="submit">Удалить урок</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% endif %}
 {% endblock %}

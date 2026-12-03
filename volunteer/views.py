@@ -24,7 +24,7 @@ def event(request, pk):
         return redirect('events')
 
     event = events.get()
-    applications = Application.objects.filter(event=event, status=True).select_related('volunteer')
+    applications = Application.objects.filter(event=event, status=True)
 
     return render(request, 'crud/event_detail.html', {'event': event, 'applications': applications})
 
@@ -40,7 +40,6 @@ def add_event(request):
         event = form.save(commit=False)
         event.organizer = request.user
         event.save()
-        form.save_m2m()
         return redirect('events')
 
     return render(request, 'crud/event_form.html', {'form': form})
@@ -93,11 +92,18 @@ def applications(request):
 def accept_application(request, pk):
     applications = Application.objects.filter(id=pk, status=False)
     if applications:
+
         application = applications.get()
         application.status = True
-        application.save(update_fields=['status'])
+        application.save()
+
+        
 
     return redirect('applications')
+
+
+
+
 
 
 @login_required
@@ -114,6 +120,11 @@ def add_application(request):
         return redirect('applications')
 
     return render(request, 'crud/application_form.html', {'form': form})
+
+
+
+
+
 
 
 @login_required
@@ -147,21 +158,27 @@ def delete_application(request, pk):
     return render(request, 'crud/application_delete.html', {'item': application})
 
 def register(request):
-    form = RegisterForm()
     if request.method == 'POST':
-        form = RegisterForm(request.POST, request.FILES)
+        username = request.POST.get('username')
+        email = request.POST.get('email')
+        phone = request.POST.get('phone')
+        password = request.POST.get('password')
+        photo = request.FILES.get('photo')
 
-    if form.is_valid():
-        user = form.save(commit=False)
-        user.set_password(form.cleaned_data['password'])
-        user.save()
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password,
+            phone=phone,
+            photo=photo
+        )
         Group.objects.get_or_create(name='Users')
         group = Group.objects.get(name='Users')
         user.groups.add(group)
         login(request, user)
         return redirect('profile')
 
-    return render(request, 'registration.html', {'form': form})
+    return render(request, 'registration.html')
 
 
 def signin(request):
@@ -235,20 +252,6 @@ def funds(request):
 
 
 @login_required
-@user_passes_test(admin_group, login_url='funds', redirect_field_name=None)
-def add_fund(request):
-    form = FundForm()
-    if request.method == 'POST':
-        form = FundForm(request.POST)
-
-    if form.is_valid():
-        form.save()
-        return redirect('funds')
-
-    return render(request, 'fund_form.html', {'form': form})
-
-
-@login_required
 def donate_money(request, pk):
     funds = Fund.objects.filter(id=pk)
     fund = funds.get()
@@ -287,7 +290,8 @@ def donate_items(request, pk):
     return render(request, 'donate_items.html', {'form': form, 'donations': donations, 'fund': fund})
 
 
-# ---------------------------------
+
+
 
 
 def find_events(request):
