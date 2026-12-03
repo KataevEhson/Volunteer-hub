@@ -61,4 +61,6 @@
             <li class="empty">{% if request.GET.q %}Ничего не найдено.{% else %}Здесь появятся добавленные заявки.{% endif %}</li>
         {% endfor %}
     </ul>
+    {% url 'events' as story_url %}
+    {% include 'crud/photo_story.html' with photo='images/volunteers-events.jpg' photo_alt='Волонтёры собирают мусор в парке' heading='Что происходит после подачи' description='Администратор рассматривает заявку. Когда её примут, рядом появится статус «Принята», а ваше имя будет видно в списке участников события.' link=story_url link_text='Посмотреть события' %}
 {% endblock %}

@@ -1,10 +1,12 @@
 from django.urls import path
+from django.views.generic import TemplateView
 
 from .views import *
 
 
 urlpatterns = [
     path('', profile, name='home'),
+    path('about/', TemplateView.as_view(template_name='about.html'), name='about'),
     path('register/', register, name='register'),
     path('login/', signin, name='login'),
     path('logout/', signout, name='logout'),

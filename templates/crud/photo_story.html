@@ -1,0 +1,14 @@
+{% load static %}
+
+<section class="photo-story">
+    <div class="story-image">
+        <img src="{% static photo %}" alt="{{ photo_alt }}" width="800" height="533" loading="lazy">
+    </div>
+    <div class="story-copy">
+        <h2>{{ heading }}</h2>
+        <p>{{ description }}</p>
+        {% if link %}
+            <a class="button secondary" href="{{ link }}">{{ link_text }} <span aria-hidden="true">↗</span></a>
+        {% endif %}
+    </div>
+</section>

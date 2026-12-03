@@ -34,4 +34,6 @@
             <li class="empty">{% if request.GET.q %}Ничего не найдено.{% else %}Пока нет фондов.{% endif %}</li>
         {% endfor %}
     </ul>
+    {% url 'about' as story_url %}
+    {% include 'crud/photo_story.html' with photo='images/volunteers-funds.jpg' photo_alt='Добровольцы и продукты на складе фонда' heading='Как работают пожертвования' description='Вещи и их количество сохраняются в выбранном фонде. Денежные взносы в этом проекте демонстрационные: они увеличивают показанную сумму фонда без списания денег со счёта.' link=story_url link_text='О проекте' %}
 {% endblock %}

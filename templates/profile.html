@@ -59,5 +59,11 @@
     </nav>
 
     <div class="section-title"><h2>Выберите, чем помочь</h2></div>
+    <div class="home-stories">
+        {% url 'events' as events_url %}
+        {% include 'crud/photo_story.html' with photo='images/volunteers-events.jpg' photo_alt='Волонтёры во время уборки парка' heading='Присоединяйтесь к событию' description='Найдите дело по названию или категории. В карточке события можно посмотреть время начала и количество мест, а в разделе «Подробнее» — список участников.' link=events_url link_text='Посмотреть события' %}
+        {% url 'funds' as funds_url %}
+        {% include 'crud/photo_story.html' with photo='images/volunteers-funds.jpg' photo_alt='Волонтёры на складе продовольственного фонда' heading='Поддержите выбранный фонд' description='Выберите фонд и укажите, что готовы передать: например, две зимние куртки. На странице фонда также видна сумма тестовых пожертвований.' link=funds_url link_text='Посмотреть фонды' %}
+    </div>
 </section>
 {% endblock %}

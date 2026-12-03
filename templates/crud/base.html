@@ -8,6 +8,7 @@
     <title>{% block title %}Волонтёрство{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/volunteer.css' %}?v=noir-23">
     <script src="{% static 'js/pointer-light.js' %}?v=2" defer></script>
+    <script src="{% static 'js/page-motion.js' %}?v=5" defer></script>
 </head>
 <body>
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -26,12 +27,14 @@
                     <a href="{% url 'skills' %}"{% if route == 'skills' or route == 'find_skills' %} aria-current="page"{% endif %}>Навыки</a>
                     <a href="{% url 'applications' %}"{% if route == 'applications' or route == 'add_application' or route == 'edit_application' or route == 'delete_application' or route == 'find_applications' %} aria-current="page"{% endif %}>Заявки</a>
                     <a href="{% url 'funds' %}"{% if route == 'funds' or route == 'add_fund' or route|slice:':7' == 'donate_' or route == 'find_funds' or route == 'find_money' or route == 'find_items' %} aria-current="page"{% endif %}>Фонды</a>
+                    <a href="{% url 'about' %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>О нас</a>
                 </nav>
                 {% endwith %}
             {% else %}
                 <nav class="main-nav" aria-label="Главное меню">
                     <a href="{% url 'login' %}"{% if request.resolver_match.url_name == 'login' %} aria-current="page"{% endif %}>Войти</a>
                     <a href="{% url 'register' %}"{% if request.resolver_match.url_name == 'register' %} aria-current="page"{% endif %}>Регистрация</a>
+                    <a href="{% url 'about' %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>О нас</a>
                 </nav>
             {% endif %}
         </header>
@@ -58,6 +61,12 @@
                     <a href="{% url 'skills' %}">Навыки</a>
                     <a href="{% url 'applications' %}">Заявки</a>
                     <a href="{% url 'funds' %}">Фонды</a>
+                </nav>
+                <nav class="footer-nav" aria-label="О проекте">
+                    <strong>О проекте</strong>
+                    <a href="{% url 'about' %}">О нас</a>
+                    <a href="{% url 'about' %}#participate">Как участвовать</a>
+                    <a href="{% url 'about' %}#faq">Частые вопросы</a>
                 </nav>
                 <nav class="footer-nav" aria-label="Аккаунт">
                     <strong>Аккаунт</strong>

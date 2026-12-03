@@ -1,4 +1,4 @@
-const glassSurfaces = document.querySelectorAll('.site-header, .section-card, .record, .panel, .community');
+const glassSurfaces = document.querySelectorAll('.site-header, .section-card, .record, .panel, .community, .photo-story, .site-footer');
 const pointerEffects = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 let litSurface;
 let pendingFrame;

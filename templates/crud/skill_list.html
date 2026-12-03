@@ -26,4 +26,6 @@
             <li class="empty">{% if request.GET.q %}Ничего не найдено.{% else %}Здесь появятся добавленные навыки.{% endif %}</li>
         {% endfor %}
     </ul>
+    {% url 'events' as story_url %}
+    {% include 'crud/photo_story.html' with photo='images/volunteers-skills.jpg' photo_alt='Участники обучения первой помощи' heading='Как используются навыки' description='Организатор указывает умения, которые пригодятся на событии. Например, на благотворительном концерте может понадобиться фотограф, а на спортивном забеге — человек, умеющий оказывать первую помощь.' link=story_url link_text='Найти событие' %}
 {% endblock %}

@@ -49,4 +49,6 @@
         </ul>
         {% category_menu request %}
     </div>
+    {% url 'add_application' as story_url %}
+    {% include 'crud/photo_story.html' with photo='images/volunteers-applications.jpg' photo_alt='Участники волонтёрской уборки' heading='Перед тем как подать заявку' description='Посмотрите время начала и количество мест. Откройте «Подробнее», чтобы увидеть, кто уже участвует. Если вы готовы помочь, выберите это событие в форме заявки.' link=story_url link_text='Подать заявку' %}
 {% endblock %}
