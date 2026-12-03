@@ -32,4 +32,13 @@ urlpatterns = [
     path('donate_items/', funds),
     path('donate_money/<int:pk>/', donate_money, name='donate_money'),
     path('donate_items/<int:pk>/', donate_items, name='donate_items'),
+
+    path('find_events/', find_events, name='find_events'),
+    path('find_categories/', find_categories, name='find_categories'),
+    path('find_skills/', find_skills, name='find_skills'),
+    path('find_applications/', find_applications, name='find_applications'),
+    path('find_participants/<int:pk>/', find_participants, name='find_participants'),
+    path('find_funds/', find_funds, name='find_funds'),
+    path('find_money/<int:pk>/', find_money, name='find_money'),
+    path('find_items/<int:pk>/', find_items, name='find_items'),
 ]

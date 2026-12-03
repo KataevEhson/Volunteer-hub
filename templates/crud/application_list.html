@@ -17,6 +17,9 @@
     <div class="section-title">
         <h2>Все записи</h2><span>{{ applications|length }}</span>
     </div>
+    {% url 'find_applications' as search_url %}
+    {% url 'applications' as back_url %}
+    {% include 'crud/search.html' with label='Имя волонтёра' %}
     <ul class="records">
         {% for item in applications %}
             <li class="record">
@@ -55,7 +58,7 @@
                 </div>
             </li>
         {% empty %}
-            <li class="empty">Здесь появятся добавленные заявки.</li>
+            <li class="empty">{% if request.GET.q %}Ничего не найдено.{% else %}Здесь появятся добавленные заявки.{% endif %}</li>
         {% endfor %}
     </ul>
 {% endblock %}

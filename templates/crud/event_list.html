@@ -1,4 +1,5 @@
 {% extends 'crud/base.html' %}
+{% load category_menu %}
 
 {% block title %}События{% endblock %}
 
@@ -17,6 +18,9 @@
     <div class="section-title">
         <h2>Все записи</h2><span>{{ events|length }}</span>
     </div>
+    {% url 'find_events' as search_url %}
+    {% url 'events' as back_url %}
+    {% include 'crud/search.html' with label='Название события' %}
 
     <div class="event-layout-filtered">
         <ul class="records">
@@ -40,8 +44,9 @@
                     </div>
                 </li>
             {% empty %}
-                <li class="empty">Здесь появятся добавленные события.</li>
+                <li class="empty">{% if request.GET.q or request.resolver_match.url_name == 'find_categories' %}Ничего не найдено.{% else %}Здесь появятся добавленные события.{% endif %}</li>
             {% endfor %}
         </ul>
+        {% category_menu request %}
     </div>
 {% endblock %}

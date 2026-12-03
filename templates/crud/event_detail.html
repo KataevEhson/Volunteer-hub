@@ -20,6 +20,9 @@
     <div class="section-title">
         <h2>Участники</h2><span>{{ participants|length }}</span>
     </div>
+    {% url 'find_participants' event.pk as search_url %}
+    {% url 'event' event.pk as back_url %}
+    {% include 'crud/search.html' with label='Имя участника' %}
     <ul class="records">
         {% for group in participants %}
             {% with participant=group.grouper %}
@@ -45,7 +48,7 @@
                 </li>
             {% endwith %}
         {% empty %}
-            <li class="empty">Пока никто не принят на это событие.</li>
+            <li class="empty">{% if request.GET.q %}Ничего не найдено.{% else %}Пока никто не принят на это событие.{% endif %}</li>
         {% endfor %}
     </ul>
 {% endblock %}

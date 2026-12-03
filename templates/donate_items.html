@@ -19,11 +19,14 @@
     </form>
 
     <div class="section-title"><h2>Мои пожертвованные вещи</h2></div>
+    {% url 'find_items' fund.pk as search_url %}
+    {% url 'donate_items' fund.pk as back_url %}
+    {% include 'crud/search.html' with label='Название вещи' %}
     <ul class="records">
         {% for donation in donations %}
             <li class="record"><strong>{{ donation.title }}</strong><span>{% if donation.fund %}{{ donation.fund.name }}{% else %}Фонд не указан{% endif %}</span><span>{{ donation.quantity }} шт.</span></li>
         {% empty %}
-            <li class="empty">Пока нет пожертвованных вещей.</li>
+            <li class="empty">{% if request.GET.q %}Ничего не найдено.{% else %}Пока нет пожертвованных вещей.{% endif %}</li>
         {% endfor %}
     </ul>
 {% endblock %}

@@ -14,13 +14,16 @@
     <div class="section-title">
         <h2>Все записи</h2><span>{{ skills|length }}</span>
     </div>
+    {% url 'find_skills' as search_url %}
+    {% url 'skills' as back_url %}
+    {% include 'crud/search.html' with label='Название навыка' %}
     <ul class="records">
         {% for item in skills %}
             <li class="record">
                 <div class="record-name">{% include 'crud/item.html' %}</div>
             </li>
         {% empty %}
-            <li class="empty">Здесь появятся добавленные навыки.</li>
+            <li class="empty">{% if request.GET.q %}Ничего не найдено.{% else %}Здесь появятся добавленные навыки.{% endif %}</li>
         {% endfor %}
     </ul>
 {% endblock %}

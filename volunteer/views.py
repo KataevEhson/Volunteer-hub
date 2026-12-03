@@ -288,3 +288,95 @@ def donate_items(request, pk):
 
 
 # ---------------------------------
+
+
+def find_events(request):
+    name = request.GET.get('q')
+    if not name:
+        return redirect('events')
+
+    events = Event.objects.filter(title__icontains=name)
+    return render(request, 'crud/event_list.html', {'events': events})
+
+
+def find_skills(request):
+    name = request.GET.get('q')
+    if not name:
+        return redirect('skills')
+
+    skills = Skill.objects.filter(title__icontains=name)
+    return render(request, 'crud/skill_list.html', {'skills': skills})
+
+
+def find_applications(request):
+    name = request.GET.get('q')
+    if not name:
+        return redirect('applications')
+
+    applications = Application.objects.filter(volunteer__username__icontains=name)
+    return render(request, 'crud/application_list.html', {'applications': applications})
+
+
+def find_participants(request, pk):
+    events = Event.objects.filter(id=pk)
+    if not events:
+        return redirect('events')
+
+    event = events.get()
+    name = request.GET.get('q')
+    if not name:
+        return redirect('event', pk=pk)
+
+    applications = Application.objects.filter(event=event, status=True, volunteer__username__icontains=name)
+    return render(request, 'crud/event_detail.html', {'event': event, 'applications': applications})
+
+
+
+def find_funds(request):
+    name = request.GET.get('q')
+    if not name:
+        return redirect('funds')
+
+    funds = Fund.objects.filter(name__icontains=name)
+    return render(request, 'fund_list.html', {'funds': funds})
+
+
+@login_required
+def find_money(request, pk):
+    funds = Fund.objects.filter(id=pk)
+    if funds:
+        fund = funds.get()
+        name = request.GET.get('q')
+        if not name:
+            return redirect('donate_money', pk=fund.pk)
+
+        donations = MoneyDonation.objects.filter(user=request.user, fund__name__icontains=name)
+        form = MoneyDonationForm()
+        return render(request, 'donate_money.html', {'fund': fund, 'form': form, 'donations': donations})
+
+    return redirect('funds')
+
+
+@login_required
+def find_items(request, pk):
+    funds = Fund.objects.filter(id=pk)
+    if funds:
+        fund = funds.get()
+        name = request.GET.get('q')
+        if not name:
+            return redirect('donate_items', pk=fund.pk)
+
+        donations = ItemDonation.objects.filter(user=request.user, title__icontains=name)
+        form = ItemDonationForm()
+        return render(request, 'donate_items.html', {'fund': fund, 'form': form, 'donations': donations})
+
+    return redirect('funds')
+
+
+def find_categories(request):
+    selected_categories = request.GET
+    if not selected_categories:
+        return redirect('events')
+
+    events = Event.objects.filter(category__name__in=selected_categories)
+    return render(request, 'crud/event_list.html', {'events': events})

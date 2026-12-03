@@ -16,6 +16,9 @@
     </div>
 
     <div class="section-title"><h2>Все фонды</h2></div>
+    {% url 'find_funds' as search_url %}
+    {% url 'funds' as back_url %}
+    {% include 'crud/search.html' with label='Название фонда' %}
     <ul class="records fund-grid">
         {% for fund in funds %}
             <li class="record fund-card">
@@ -28,7 +31,7 @@
                 </div>
             </li>
         {% empty %}
-            <li class="empty">Пока нет фондов.</li>
+            <li class="empty">{% if request.GET.q %}Ничего не найдено.{% else %}Пока нет фондов.{% endif %}</li>
         {% endfor %}
     </ul>
 {% endblock %}

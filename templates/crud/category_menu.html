@@ -1,0 +1,19 @@
+<aside class="panel category-menu">
+    <form method="get" action="{% url 'find_categories' %}">
+        <fieldset>
+            <legend>Категории</legend>
+            {% for category in categories %}
+                <label class="category-option">
+                    <input type="checkbox" name="{{ category.name }}" value="1"{% if category_search and category.name in selected_categories %} checked{% endif %}>
+                    <span>{{ category.name }}</span>
+                </label>
+            {% empty %}
+                <p>Пока нет категорий.</p>
+            {% endfor %}
+        </fieldset>
+        <div class="actions">
+            <button class="button primary" type="submit">Показать</button>
+            <a class="button secondary" href="{% url 'events' %}">Сбросить</a>
+        </div>
+    </form>
+</aside>

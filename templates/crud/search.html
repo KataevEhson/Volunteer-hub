@@ -1,0 +1,7 @@
+<form class="search-bar actions" method="get" action="{{ search_url }}" role="search">
+    <input type="search" name="q" value="{% if request.GET.q %}{{ request.GET.q }}{% endif %}" placeholder="{{ label }}" aria-label="{{ label }}">
+    <button class="button secondary" type="submit">Найти</button>
+    {% if request.GET.q %}
+        <a class="button secondary" href="{{ back_url }}">Сбросить</a>
+    {% endif %}
+</form>
