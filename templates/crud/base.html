@@ -27,6 +27,7 @@
                     <a href="{% url 'skills' %}"{% if route == 'skills' or route == 'find_skills' %} aria-current="page"{% endif %}>Навыки</a>
                     <a href="{% url 'applications' %}"{% if route == 'applications' or route == 'add_application' or route == 'edit_application' or route == 'delete_application' or route == 'find_applications' %} aria-current="page"{% endif %}>Заявки</a>
                     <a href="{% url 'funds' %}"{% if route == 'funds' or route == 'add_fund' or route|slice:':7' == 'donate_' or route == 'find_funds' or route == 'find_money' or route == 'find_items' %} aria-current="page"{% endif %}>Фонды</a>
+                    <a href="{% url 'lessons' %}"{% if request.resolver_match.url_name == 'lessons' %} aria-current="page"{% endif %}>Видеоуроки</a>
                     <a href="{% url 'about' %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>О нас</a>
                 </nav>
                 {% endwith %}
@@ -34,6 +35,7 @@
                 <nav class="main-nav" aria-label="Главное меню">
                     <a href="{% url 'login' %}"{% if request.resolver_match.url_name == 'login' %} aria-current="page"{% endif %}>Войти</a>
                     <a href="{% url 'register' %}"{% if request.resolver_match.url_name == 'register' %} aria-current="page"{% endif %}>Регистрация</a>
+                    <a href="{% url 'lessons' %}"{% if request.resolver_match.url_name == 'lessons' %} aria-current="page"{% endif %}>Видеоуроки</a>
                     <a href="{% url 'about' %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>О нас</a>
                 </nav>
             {% endif %}

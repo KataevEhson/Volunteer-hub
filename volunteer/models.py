@@ -1,3 +1,4 @@
+from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from datetime import datetime
@@ -74,3 +75,9 @@ class ItemDonation(models.Model):
     fund = models.ForeignKey(Fund, on_delete=models.CASCADE)
     title = models.CharField()
     quantity = models.PositiveIntegerField(default=1)
+
+
+class VideoLesson(models.Model):
+    title = models.CharField(max_length=120)
+    video = models.FileField(upload_to='lessons/', validators=[FileExtensionValidator(['mp4', 'webm'])])
+    author = models.ForeignKey(User, on_delete=models.CASCADE)

@@ -1297,3 +1297,30 @@ body {
 .photo-hero {
     background: linear-gradient(110deg, #0b0b0bf5 28%, #171717cc);
 }
+
+.lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.lesson-card { padding: 0; gap: 0; }
+
+.lesson-card video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #080808;
+}
+
+.lesson-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .8rem;
+    padding: 1rem 1.25rem;
+}
+
+.lesson-grid .empty { grid-column: 1 / -1; }

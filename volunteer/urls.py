@@ -16,6 +16,10 @@ urlpatterns = [
 
     path('skills/', skills, name='skills'),
 
+    path('lessons/', lessons, name='lessons'),
+    path('add_lesson/', add_lesson, name='add_lesson'),
+    path('delete_lesson/<int:pk>/', delete_lesson, name='delete_lesson'),
+
     path('events/', events, name='events'),
     path('event/<int:pk>/', event, name='event'),
     path('add_event/', add_event, name='add_event'),

@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Application, Event, Fund, ItemDonation, MoneyDonation, User
+from .models import Application, Event, Fund, ItemDonation, MoneyDonation, User, VideoLesson
 
 
 class EventForm(forms.ModelForm):
@@ -59,3 +59,10 @@ class ProfileForm(forms.ModelForm):
     class Meta:
         model = User
         fields = ['username', 'photo']
+
+
+class LessonForm(forms.ModelForm):
+    class Meta:
+        model = VideoLesson
+        fields = ['title', 'video']
+        labels = {'title': 'Название урока', 'video': 'Видео'}

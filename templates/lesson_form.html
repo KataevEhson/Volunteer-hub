@@ -1,0 +1,16 @@
+{% extends 'crud/base.html' %}
+
+{% block title %}Добавить урок{% endblock %}
+
+{% block content %}
+    <div class="hero"><h1>Добавить урок</h1></div>
+    <form class="panel" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <p class="detail">Загрузите файл MP4 или WebM.</p>
+        {{ form.as_p }}
+        <div class="actions">
+            <button class="button primary" type="submit">Сохранить</button>
+            <a class="button secondary" href="{% url 'lessons' %}">К урокам</a>
+        </div>
+    </form>
+{% endblock %}

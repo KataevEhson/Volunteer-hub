@@ -380,3 +380,36 @@ def find_categories(request):
 
     events = Event.objects.filter(category__name__in=selected_categories)
     return render(request, 'crud/event_list.html', {'events': events})
+
+
+def lessons(request):
+    videos = VideoLesson.objects.all()
+    return render(request, 'lessons.html', {'videos': videos})
+
+
+@login_required
+def add_lesson(request):
+    form = LessonForm()
+    if request.method == 'POST':
+        form = LessonForm(request.POST, request.FILES)
+
+    if form.is_valid():
+        lesson = form.save(commit=False)
+        lesson.author = request.user
+        lesson.save()
+        return redirect('lessons')
+
+    return render(request, 'lesson_form.html', {'form': form})
+
+
+@login_required
+def delete_lesson(request, pk):
+    videos = VideoLesson.objects.filter(id=pk, author=request.user)
+    if request.method == 'POST':
+        if videos:
+            lesson = videos.get()
+            video = lesson.video
+            lesson.delete()
+            video.delete(save=False)
+
+    return redirect('lessons')
