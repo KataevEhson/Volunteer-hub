@@ -6,6 +6,9 @@ import sys
 
 def main():
     """Run administrative tasks."""
+    if sys.argv[1:2] == ['runserver'] and os.getenv('PORT') and os.path.isdir('/data'):
+        start_script = os.path.join(os.path.dirname(__file__), 'start.sh')
+        os.execvp('sh', ['sh', start_script])
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'core.settings')
     try:
         from django.core.management import execute_from_command_line

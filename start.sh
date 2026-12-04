@@ -1,8 +1,10 @@
 set -eu
-mkdir -p /data
-if [ ! -s /data/django-secret ]; then
+export DJANGO_SETTINGS_MODULE=core.production
+DATA_DIR="${DATA_DIR:-/data}"
+mkdir -p "$DATA_DIR"
+if [ ! -s "$DATA_DIR/django-secret" ]; then
     umask 077
-    python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())' > /data/django-secret
+    python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())' > "$DATA_DIR/django-secret"
 fi
 python manage.py migrate --noinput
 python manage.py collectstatic --noinput
