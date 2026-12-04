@@ -6,7 +6,7 @@ import sys
 
 def main():
     """Run administrative tasks."""
-    if sys.argv[1:2] == ['runserver'] and os.getenv('PORT') and os.path.isdir('/data'):
+    if sys.argv[1:2] == ['runserver'] and os.getenv('PORT'):
         start_script = os.path.join(os.path.dirname(__file__), 'start.sh')
         os.execvp('sh', ['sh', start_script])
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'core.settings')
