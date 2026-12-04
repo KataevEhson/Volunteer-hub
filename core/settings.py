@@ -6,6 +6,9 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
 
+if os.getenv('DATABASE_URL'):
+    import dj_database_url
+
 
 SECRET_KEY = 'django-insecure-%#%uf#w%!&p=_!x%-&3k3*3%la%kl!1lxhjuo5jxcuc)3fd2*!'
 
@@ -66,17 +69,19 @@ TEMPLATES = [
 WSGI_APPLICATION = 'core.wsgi.application'
 
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv('NAME'),
-        'PORT':os.getenv('PORT'),
-        'HOST':os.getenv('HOST'),
-        'PASSWORD':os.getenv("PASSWORD"),
-        'USER': os.getenv('DB_USER')
+if os.getenv('DATABASE_URL'):
+    DATABASES = {'default': dj_database_url.parse(os.environ['DATABASE_URL'])}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.getenv('NAME'),
+            'PORT':os.getenv('PORT'),
+            'HOST':os.getenv('HOST'),
+            'PASSWORD':os.getenv("PASSWORD"),
+            'USER': os.getenv('DB_USER')
+        }
     }
-}
-
 
 
 
@@ -125,3 +130,8 @@ if EMAIL_HOST_USER and '@' not in EMAIL_HOST_USER:
     DEFAULT_FROM_EMAIL = f'{EMAIL_HOST_USER}@gmail.com'
 
 AUTH_USER_MODEL = 'volunteer.User'
+if os.getenv('UPPCODER_SELF_URL'):
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    CSRF_TRUSTED_ORIGINS = [os.environ['UPPCODER_SELF_URL']]
+    ALLOWED_HOSTS = ['*']
+    SECURE_SSL_REDIRECT = False
