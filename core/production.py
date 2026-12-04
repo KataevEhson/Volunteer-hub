@@ -13,7 +13,7 @@ CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_SECURE = True
 if not os.environ.get('DATABASE_URL'):
     raise RuntimeError('Uppcoder DATABASE_URL is missing')
-DATABASES = {'default': dj_database_url.parse(os.environ['DATABASE_URL'], conn_max_age=600, ssl_require=True)}
+DATABASES = {'default': dj_database_url.parse(os.environ['DATABASE_URL'], conn_max_age=600)}
 MEDIA_ROOT = Path(os.environ.get('MEDIA_ROOT', '/tmp/volunteer-media'))
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
