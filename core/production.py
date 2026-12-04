@@ -1,21 +1,20 @@
+import os
 from .settings import *
 
-DATA_DIR = Path(os.environ.get('DATA_DIR', '/data'))
-SECRET_KEY = (DATA_DIR / 'django-secret').read_text().strip()
+SECRET_KEY = os.environ.get('SECRET_KEY') or os.environ.get('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    from django.core.management.utils import get_random_secret_key
+    SECRET_KEY = get_random_secret_key()
 DEBUG = False
-ALLOWED_HOSTS = ['.netrun.io', 'localhost', '127.0.0.1']
-CSRF_TRUSTED_ORIGINS = ['https://*.netrun.io']
+ALLOWED_HOSTS = ['*']
+CSRF_TRUSTED_ORIGINS = [os.environ.get('UPPCODER_SELF_URL', 'https://rj10pxwp-django-volunteer-hub.apps-2.websson.cloud')]
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_SECURE = True
-
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': DATA_DIR / 'volunteer.sqlite3',
-    },
-}
-MEDIA_ROOT = DATA_DIR / 'media'
+if not os.environ.get('DATABASE_URL'):
+    raise RuntimeError('Uppcoder DATABASE_URL is missing')
+DATABASES = {'default': dj_database_url.parse(os.environ['DATABASE_URL'], conn_max_age=600, ssl_require=True)}
+MEDIA_ROOT = Path(os.environ.get('MEDIA_ROOT', '/tmp/volunteer-media'))
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
 ROOT_URLCONF = 'core.production_urls'
