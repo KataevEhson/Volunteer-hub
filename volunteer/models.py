@@ -1,6 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
-from datetime import datetime
+from django.utils import timezone
 
 class User(AbstractUser):
     phone = models.CharField()
@@ -37,7 +37,7 @@ class Application(models.Model):
     event = models.ForeignKey(Event, on_delete=models.CASCADE)
     volunteer = models.ForeignKey(User , on_delete=models.CASCADE)
     status = models.BooleanField()
-    created_at = models.DateField(default=datetime.now())
+    created_at = models.DateField(default=timezone.localdate)
     class Meta:
         permissions = [
             ('accept_application', 'Approve volunteer application'),
@@ -48,7 +48,7 @@ class Application(models.Model):
 class ConfirmEmail(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     code = models.CharField(max_length=6)
-    created_at = models.DateTimeField(datetime.now())
+    created_at = models.DateTimeField(auto_now_add=True)
     attempts = models.PositiveSmallIntegerField(default=0)
 
 
@@ -67,13 +67,13 @@ class Fund(models.Model):
 class MoneyDonation(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     fund = models.ForeignKey(Fund, on_delete=models.CASCADE)
-    amount = models.DecimalField()
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
 
 
 class ItemDonation(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
-    fund = models.ForeignKey(Fund, on_delete=models.CASCADE)
-    title = models.CharField()
+    fund = models.ForeignKey(Fund, on_delete=models.SET_NULL, null=True, blank=True)
+    title = models.CharField(max_length=100)
     quantity = models.PositiveIntegerField(default=1)
 
 

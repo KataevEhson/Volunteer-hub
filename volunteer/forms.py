@@ -50,3 +50,17 @@ class LessonForm(forms.ModelForm):
         model = VideoLesson
         fields = ['title', 'video']
         labels = {'title': 'Название урока', 'video': 'Видео'}
+
+
+class RegistrationForm(forms.Form):
+    username = forms.CharField(max_length=150)
+    email = forms.EmailField(max_length=254)
+    phone = forms.CharField()
+    password = forms.CharField(strip=False)
+    photo = forms.ImageField()
+
+    def clean_username(self):
+        username = self.cleaned_data['username']
+        if User.objects.filter(username=username).exists():
+            raise forms.ValidationError('Этот логин уже занят.')
+        return username

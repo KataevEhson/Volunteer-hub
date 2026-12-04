@@ -3,6 +3,7 @@ from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.contrib.auth.models import Group
 from django.contrib.auth.decorators import login_required, permission_required, user_passes_test
 from django.core.mail import send_mail
+from django.db import IntegrityError
 from django.shortcuts import render, redirect
 from .forms import *
 from .models import *
@@ -90,6 +91,9 @@ def applications(request):
 @login_required
 @user_passes_test(admin_group, login_url='applications', redirect_field_name=None)
 def accept_application(request, pk):
+    if request.method != 'POST':
+        return redirect('applications')
+
     applications = Application.objects.filter(id=pk, status=False)
     if applications:
 
@@ -153,27 +157,26 @@ def delete_application(request, pk):
         return redirect('applications')
 
 
+    if not applications:
+        return redirect('applications')
+
     application = applications.get()
 
     return render(request, 'crud/application_delete.html', {'item': application})
 
 def register(request):
     if request.method == 'POST':
-        username = request.POST.get('username')
-        email = request.POST.get('email')
-        phone = request.POST.get('phone')
-        password = request.POST.get('password')
-        photo = request.FILES.get('photo')
+        form = RegistrationForm(request.POST, request.FILES)
+        if not form.is_valid():
+            errors = [error for field in form.errors.values() for error in field]
+            return render(request, 'registration.html', {'errors': errors})
 
-        user = User.objects.create_user(
-            username=username,
-            email=email,
-            password=password,
-            phone=phone,
-            photo=photo
-        )
-        Group.objects.get_or_create(name='Users')
-        group = Group.objects.get(name='Users')
+        try:
+            user = User.objects.create_user(**form.cleaned_data)
+        except IntegrityError:
+            return render(request, 'registration.html', {'errors': ['Этот логин уже занят.']})
+
+        group, created = Group.objects.get_or_create(name='Users')
         user.groups.add(group)
         login(request, user)
         return redirect('profile')
@@ -254,6 +257,8 @@ def funds(request):
 @login_required
 def donate_money(request, pk):
     funds = Fund.objects.filter(id=pk)
+    if not funds:
+        return redirect('funds')
     fund = funds.get()
     form = MoneyDonationForm()
     if request.method == 'POST':
@@ -273,7 +278,8 @@ def donate_money(request, pk):
 @login_required
 def donate_items(request, pk):
     funds = Fund.objects.filter(id=pk)
-
+    if not funds:
+        return redirect('funds')
     fund = funds.get()
     form = ItemDonationForm()
     if request.method == 'POST':
